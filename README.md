@@ -1,6 +1,6 @@
-# mcp-network-bridge
+# network-bridge-mcp
 
-`mcp-network-bridge` 是一个基于 Streamable HTTP 的 MCP 服务，用来让运行在 networkless sandbox 里的 Agent 通过 MCP 工具访问网络。
+`network-bridge-mcp` 是一个基于 Streamable HTTP 的 MCP 服务，用来让运行在 networkless sandbox 里的 Agent 通过 MCP 工具访问网络。
 
 它刻意不暴露 shell，也不做原始 TCP/SOCKS 代理。所有网络访问都通过 MCP tool 显式发起，下载结果通过 artifact 句柄分块传回调用方。
 
@@ -157,6 +157,12 @@ npm install
 
 ```bash
 npm run dev -- --port 8765
+```
+
+查看命令行帮助：
+
+```bash
+npm run dev -- --help
 ```
 
 构建并启动：

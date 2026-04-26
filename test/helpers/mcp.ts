@@ -22,7 +22,7 @@ export async function startBridgeWithClient(config: BridgeConfig, logger: Bridge
   await artifactStore.initialize();
   const server = await startFastMcpServer(config, artifactStore, logger);
   const transport = new StreamableHTTPClientTransport(new URL(`http://${config.host}:${config.port}${config.endpoint}`));
-  const client = new Client({ name: "mcp-network-bridge-test", version: "0.0.1" });
+  const client = new Client({ name: "network-bridge-mcp-test", version: "0.0.1" });
   await client.connect(transport);
 
   return {

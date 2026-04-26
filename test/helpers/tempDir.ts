@@ -9,7 +9,7 @@ export interface TestTempDir {
 }
 
 /** 创建测试专用临时目录，并返回幂等清理函数。 */
-export async function createTempDir(prefix = "mcp-network-bridge-test-"): Promise<TestTempDir> {
+export async function createTempDir(prefix = "network-bridge-mcp-test-"): Promise<TestTempDir> {
   const path = await mkdtemp(join(tmpdir(), prefix));
   return {
     path,

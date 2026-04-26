@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { loadConfig } from "./app/config.js";
+import { isCliExitError, loadConfig } from "./app/config.js";
 import { buildRuntimeConfigLogFields, createBridgeLogger } from "./app/logger.js";
 import { startFastMcpServer } from "./app/server.js";
 import { ArtifactStore } from "./domain/artifacts/artifactStore.js";
@@ -41,22 +41,27 @@ export async function main(): Promise<void> {
   const config = loadConfig();
   const logger = createBridgeLogger(config);
   const url = endpointUrl(config.host, config.port, config.endpoint);
-  logger.info(buildRuntimeConfigLogFields(config, url), "已加载 mcp-network-bridge 运行配置。");
+  logger.info(buildRuntimeConfigLogFields(config, url), "已加载 network-bridge-mcp 运行配置。");
 
   const artifactStore = new ArtifactStore(config, logger);
   await artifactStore.initialize();
   const server = await startFastMcpServer(config, artifactStore, logger);
-  logger.info({ endpointUrl: url, artifactDir: config.artifactDir }, "mcp-network-bridge 已开始监听。");
+  logger.info({ endpointUrl: url, artifactDir: config.artifactDir }, "network-bridge-mcp 已开始监听。");
 
   registerShutdownHandlers(async () => {
-    logger.info("正在关闭 mcp-network-bridge。");
+    logger.info("正在关闭 network-bridge-mcp。");
     await server.stop();
     artifactStore.dispose();
-    logger.info("mcp-network-bridge 已关闭。");
+    logger.info("network-bridge-mcp 已关闭。");
   });
 }
 
 main().catch((error) => {
-  console.error("Failed to start mcp-network-bridge:", error);
+  if (isCliExitError(error)) {
+    process.exitCode = error.exitCode;
+    return;
+  }
+
+  console.error("Failed to start network-bridge-mcp:", error);
   process.exitCode = 1;
 });

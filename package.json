@@ -1,11 +1,11 @@
 {
-  "name": "mcp-network-bridge",
+  "name": "network-bridge-mcp",
   "version": "0.1.0",
   "description": "Streamable HTTP MCP server that exposes controlled web request and artifact download tools.",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
-    "mcp-network-bridge": "dist/index.js"
+    "network-bridge-mcp": "dist/index.js"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -30,6 +30,7 @@
   "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
+    "commander": "^14.0.3",
     "fastmcp": "^4.0.1",
     "pino": "^10.3.1",
     "pino-pretty": "^13.1.3",

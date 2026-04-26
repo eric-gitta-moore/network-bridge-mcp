@@ -10,7 +10,7 @@ import { createSilentLogger, type BridgeLogger } from "./logger.js";
 import type { BridgeConfig } from "./types.js";
 
 /** 暴露给客户端的稳定 MCP 服务名称。 */
-export const SERVER_NAME = "mcp-network-bridge";
+export const SERVER_NAME = "network-bridge-mcp";
 
 /** 暴露在 MCP initialize 元数据中的包版本。 */
 export const SERVER_VERSION = "0.1.0";

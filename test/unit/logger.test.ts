@@ -85,7 +85,7 @@ describe("logger", () => {
     const logs = parseJsonLogs(stream);
     expect(logs).toHaveLength(1);
     expect(logs[0]).toMatchObject({
-      service: "mcp-network-bridge",
+      service: "network-bridge-mcp",
       version: "0.1.0",
       msg: "测试日志",
       headers: { authorization: REDACTED_LOG_VALUE },

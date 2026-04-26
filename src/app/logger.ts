@@ -9,7 +9,7 @@ export type BridgeLogger = Logger;
 export const REDACTED_LOG_VALUE = "[已隐藏]";
 
 /** 写入日志 base 字段的服务名。 */
-export const LOGGER_SERVICE_NAME = "mcp-network-bridge";
+export const LOGGER_SERVICE_NAME = "network-bridge-mcp";
 
 /** 写入日志 base 字段的服务版本。 */
 export const LOGGER_SERVICE_VERSION = "0.1.0";

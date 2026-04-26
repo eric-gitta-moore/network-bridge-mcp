@@ -7,6 +7,7 @@ import {
   DEFAULT_MAX_ARTIFACT_DIR_BYTES,
   DEFAULT_MAX_READ_CHUNK_BYTES,
   DEFAULT_READ_CHUNK_BYTES,
+  createConfigCommand,
   loadConfig,
   normalizeEndpoint,
   parseBoolean,
@@ -73,6 +74,14 @@ describe("config", () => {
     expect(config.logSensitive).toBe(true);
   });
 
+  it("help 文案包含核心启动参数", () => {
+    const help = createConfigCommand().helpInformation();
+    expect(help).toContain("Usage: network-bridge-mcp [options]");
+    expect(help).toContain("--host <host>");
+    expect(help).toContain("--artifact-dir <path>");
+    expect(help).toContain("--log-level <level>");
+  });
+
   it("默认 artifact 读取分块为 1 MiB，单次读取上限为 10 MiB", () => {
     expect(DEFAULT_READ_CHUNK_BYTES).toBe(1024 * 1024);
     expect(DEFAULT_MAX_READ_CHUNK_BYTES).toBe(10 * 1024 * 1024);
@@ -85,7 +94,7 @@ describe("config", () => {
 
   it("从显式参数和常见环境变量解析代理配置", () => {
     expect(resolveProxyUrl({}, { https_proxy: "http://127.0.0.1:7897" })).toBe("http://127.0.0.1:7897");
-    expect(resolveProxyUrl({ "proxy-url": "http://127.0.0.1:8080" }, { https_proxy: "http://127.0.0.1:7897" })).toBe(
+    expect(resolveProxyUrl({ proxyUrl: "http://127.0.0.1:8080" }, { https_proxy: "http://127.0.0.1:7897" })).toBe(
       "http://127.0.0.1:8080"
     );
 
