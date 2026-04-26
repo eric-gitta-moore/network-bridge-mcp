@@ -196,7 +196,7 @@ CLI 参数也可以通过对应的 `MCP_BRIDGE_*` 环境变量传入。
 npm run dev -- \
   --host 127.0.0.1 \
   --port 8765 \
-  --artifact-dir ./artifacts
+  --artifact-dir ./.cache/artifacts
 ```
 
 常用参数：
@@ -210,7 +210,7 @@ npm run dev -- \
 - `--max-timeout-ms`：网络请求超时时间上限。
 - `--default-read-chunk-bytes`：`web_read_artifact` 默认读取分块大小，默认 1 MiB。
 - `--max-read-chunk-bytes`：`web_read_artifact` 单次读取分块上限，默认 10 MiB。
-- `--artifact-dir`：服务端 artifact 存储目录。
+- `--artifact-dir`：服务端 artifact 存储目录。如果希望保存在仓库目录内，建议使用 `./.cache/artifacts`，避免和源码目录 `src/domain/artifacts` 混淆。
 - `--artifact-ttl-ms`：artifact 缓存过期时间，默认 1 小时；后台清理会定期删除过期文件。
 - `--max-artifacts`：本地 artifact store 保留的 artifact 数量上限。
 - `--proxy-url`：出站 HTTP(S) 请求使用的代理地址。未显式传入时会自动读取 `MCP_BRIDGE_PROXY_URL`、`HTTPS_PROXY`、`https_proxy`、`HTTP_PROXY`、`http_proxy`、`ALL_PROXY`、`all_proxy`。

@@ -3,4 +3,5 @@ node_modules/
 .DS_Store
 *.log
 .env
-artifacts/
+# 仓库根目录下的运行时下载缓存目录，不影响 src/domain/artifacts 源码目录。
+/.cache/artifacts/
