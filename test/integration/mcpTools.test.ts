@@ -60,7 +60,8 @@ describe("MCP tools integration", () => {
       port: await getAvailablePort(),
       artifactDir: tempDir.path,
       maxArtifactBytes: 1024 * 1024,
-      logFormat: "json"
+      logFormat: "json",
+      logLevel: "debug"
     });
     logStream = new MemoryLogStream();
     bridge = await startBridgeWithClient(config, createBridgeLogger(config, { destination: logStream }));
@@ -113,6 +114,45 @@ describe("MCP tools integration", () => {
     ).toBe(true);
     expect(
       logs.some((log) => log.module === "tool" && log.toolName === "web_request" && log.msg === "MCP 工具调用完成。")
+    ).toBe(true);
+  });
+
+  it("直接 HTTP 访问会记录入站请求 debug 日志", async () => {
+    const rootResponse = await fetch(`${new URL(bridge!.url).origin}/`, {
+      headers: { authorization: "Bearer token" }
+    });
+    expect(rootResponse.status).toBe(404);
+
+    const mcpResponse = await fetch(bridge!.url, {
+      headers: {
+        authorization: "Bearer token",
+        "x-test-request": "direct-mcp"
+      }
+    });
+    await mcpResponse.body?.cancel();
+    await waitForLogFlush();
+
+    const logs = parseJsonLogs(logStream!);
+    expect(
+      logs.some(
+        (log) =>
+          log.module === "httpServer" &&
+          log.msg === "HTTP 入站请求完成。" &&
+          log.method === "GET" &&
+          log.path === "/" &&
+          log.status === 404
+      )
+    ).toBe(true);
+    expect(
+      logs.some(
+        (log) =>
+          log.module === "httpServer" &&
+          log.msg === "HTTP 入站请求开始。" &&
+          log.method === "GET" &&
+          log.path === "/mcp" &&
+          (log.headers as { authorization?: string; "x-test-request"?: string }).authorization === "[已隐藏]" &&
+          (log.headers as { "x-test-request"?: string })["x-test-request"] === "direct-mcp"
+      )
     ).toBe(true);
   });
 
